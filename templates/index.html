@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2 class="logo">🌾 Crop System</h2>
+    <div>
+        <a href="/" class="nav-btn">Home</a>
+        <a href="/about" class="nav-btn">About</a>
+    </div>
+</div>
+
+<h2 class="title">Crop Recommendation</h2>
+
+<div class="container">
+
+    <!-- Manual Input -->
+    <div class="card">
+        <h3>Enter Soil Details</h3>
+
+        <form action="/predict" method="POST">
+            <input type="number" name="N" placeholder="Nitrogen (0-140)" required min="0" max="140">
+            <input type="number" name="P" placeholder="Phosphorus (5-145)" required min="5" max="145">
+            <input type="number" name="K" placeholder="Potassium (5-205)" required min="5" max="205">
+            <input type="number" name="temperature" placeholder="Temperature (°C)" required min="8" max="43">
+            <input type="number" name="humidity" placeholder="Humidity (%)" required min="14" max="99">
+            <input type="number" name="ph" placeholder="pH (3-10)" required min="3" max="10">
+            <input type="number" name="rainfall" placeholder="Rainfall (mm)" required min="20" max="298">
+
+            <button type="submit">Predict Crop</button>
+
+            {% if prediction_text %}
+                <div class="result">
+                    {{ prediction_text }}
+                </div>
+            {% endif %}
+        </form>
+    </div>
+
+    <!-- CSV Upload -->
+    <div class="card">
+        <h3>Upload CSV</h3>
+
+        <form action="/predict_csv" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".csv" required>
+            <button type="submit">Upload & Predict</button>
+            {% if download_ready %}
+            <a href="/download">
+            <button style="margin-top:10px;">Download CSV</button>
+    </a>
+{% endif %}
+        </form>
+        {% if csv_result %}
+            <div class="csv-result">
+                {{ csv_result }}
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
